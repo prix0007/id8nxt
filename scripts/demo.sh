@@ -1,13 +1,24 @@
 #!/bin/sh
 set -eu
 
+output_file="$(mktemp)"
 log_file="$(mktemp)"
-SERVE=1 cargo run --quiet -- data/client-inbox.json /dev/null >"$log_file" 2>&1 &
+tail_pid=
+clear
+printf '\033]0;Kelvin Inbox processing demo\007'
+printf 'KELVIN INBOX TRIAGE — LOCAL PROCESSING DEMO\n'
+printf 'Running the 24-message sample with deterministic rules.\n\n'
+SHOW_PROGRESS=1 DEMO_STEP_DELAY_MS=80 SERVE=1 cargo run --quiet -- data/client-inbox.json "$output_file" >"$log_file" 2>&1 &
 app_pid=$!
+tail -f "$log_file" &
+tail_pid=$!
 cleanup() {
+  if [ -n "$tail_pid" ]; then
+    kill "$tail_pid" 2>/dev/null || true
+  fi
   kill "$app_pid" 2>/dev/null || true
   wait "$app_pid" 2>/dev/null || true
-  rm -f "$log_file"
+  rm -f "$output_file" "$log_file"
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -27,14 +38,10 @@ if [ "$ready" -ne 1 ]; then
   exit 1
 fi
 
-clear
-printf '\033]0;Kelvin Inbox local demo\007'
-printf 'KELVIN INBOX TRIAGE — LOCAL DEMO\n\n'
-cat "$log_file"
 printf '\nANALYTICS SUMMARY\n'
 curl -fsS http://127.0.0.1:8080/v1/analytics/summary | python3 -c 'import json,sys; d=json.load(sys.stdin); print("Messages processed: {}".format(d["message_count"])); print("Flagged for review: {}".format(d["review_count"])); print("Categories:"); [print("  {}: {}".format(x["category"], x["count"])) for x in d["categories"]]'
 printf '\nOPENRPC METHODS\n'
 curl -fsS http://127.0.0.1:8080/openrpc.json | python3 -c 'import json,sys; d=json.load(sys.stdin); print("OpenRPC {}".format(d["openrpc"])); [print("  {}".format(x["name"])) for x in d["methods"]]'
-printf '\nThis demo uses deterministic rules; no model calls or emails are sent.\n'
+printf '\nThis run uses deterministic rules; no model calls or emails are sent.\n'
 printf 'Press Ctrl-C to stop the demo.\n'
 while :; do sleep 1; done

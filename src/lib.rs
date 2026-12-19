@@ -112,6 +112,13 @@ fn is_duplicate(id: &str) -> Option<String> {
 }
 
 pub fn process(dataset: &Dataset) -> RunOutput {
+    process_with_progress(dataset, |_| {})
+}
+
+pub fn process_with_progress(
+    dataset: &Dataset,
+    mut on_message: impl FnMut(&ResultRow),
+) -> RunOutput {
     let tickets: HashMap<String, &Ticket> = dataset
         .open_tickets_export
         .tickets
@@ -266,6 +273,7 @@ pub fn process(dataset: &Dataset) -> RunOutput {
                 pricing_source: None,
             },
         });
+        on_message(results.last().expect("result was just appended"));
     }
     let review_count = results.iter().filter(|r| r.human_review).count();
     RunOutput {

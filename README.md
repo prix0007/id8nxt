@@ -49,9 +49,9 @@ See [docs/architecture.md](docs/architecture.md) for the system diagram.
 
 ## Demo and agent-loop planning
 
-- [Watch the local sample run](docs/media/triage-demo.mp4) (8 seconds). This records the current deterministic prototype; it does not show the planned AI agent loop.
+- [Watch the local sample run](docs/media/triage-demo.mp4) (about 16 seconds). It shows the app processing all 24 messages and printing category, review status, and matched ticket IDs; no message bodies are shown.
 - [Agent-loop readiness plan](docs/agent-loop-readiness.md) covers 1,800-email weekly capacity, approximate API costs, human review, and rollout gates.
-- Run `scripts/demo.sh` to reproduce the local demonstration. It starts the sample API and prints aggregate results and OpenRPC methods without showing message contents.
+- Run `scripts/demo.sh` to reproduce the local demonstration. It starts the sample API, prints per-message results and aggregate analytics, and lists OpenRPC methods without showing message contents.
 
 ## Development tracking
 

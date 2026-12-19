@@ -5,7 +5,7 @@ use axum::{
     response::IntoResponse,
     routing::{get, post},
 };
-use kelvin_inbox::{ResultRow, RunOutput, load_dataset, process};
+use kelvin_inbox::{ResultRow, RunOutput, load_dataset, process, process_with_progress};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{env, sync::Arc};
@@ -273,14 +273,42 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dataset = load_dataset(input)?;
     let output = if env::var("AGENT_MODE").as_deref() == Ok("1") {
         agent::process_with_agent(&dataset).await?
+    } else if env::var("SHOW_PROGRESS").as_deref() == Ok("1") {
+        println!("PROCESSING MESSAGE RESULTS");
+        let delay_ms = env::var("DEMO_STEP_DELAY_MS")
+            .ok()
+            .and_then(|value| value.parse::<u64>().ok())
+            .unwrap_or(0);
+        process_with_progress(&dataset, |row| {
+            println!(
+                "{} | {:<22} | {}{}",
+                row.message_id,
+                row.category,
+                if row.human_review { "REVIEW" } else { "CLEAR" },
+                row.ticket_id
+                    .as_deref()
+                    .map(|id| format!(" | {id}"))
+                    .unwrap_or_default()
+            );
+            if delay_ms > 0 {
+                std::thread::sleep(std::time::Duration::from_millis(delay_ms));
+            }
+        })
     } else {
         process(&dataset)
     };
     std::fs::write(output_path, serde_json::to_vec_pretty(&output)?)?;
-    println!(
-        "Processed {} messages ({} flagged for human review) -> {}",
-        output.message_count, output.review_count, output_path
-    );
+    if env::var("SHOW_PROGRESS").as_deref() == Ok("1") {
+        println!(
+            "Processed {} messages ({} flagged for human review) -> temporary demo output",
+            output.message_count, output.review_count
+        );
+    } else {
+        println!(
+            "Processed {} messages ({} flagged for human review) -> {}",
+            output.message_count, output.review_count, output_path
+        );
+    }
     let fallback_count = output
         .results
         .iter()
