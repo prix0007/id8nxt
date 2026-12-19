@@ -1,0 +1,7 @@
+# Client note
+
+We built a first-pass inbox triage service in Rust. It processes all 24 supplied messages, joins exact service ticket IDs against the supplied export, drafts evidence-based replies where possible, groups known follow-ups, and flags uncertain or sensitive cases for a person to review. It includes a Docker image and read-only HTTP endpoints for the full run, message rows, and analytics summary.
+
+The sample has several cases where an automatic reply could be wrong or unsafe: a burning microwave, a repeat leak and consumer-forum threat, an allegation of cash collection, an identity document, refunds absent from the ticket export, and tickets with no assigned slot. I recommend starting with reviewed drafts and measuring agent edits, escalation rate, and customer outcomes before allowing automatic sending. I would push back on replying automatically to every email by Monday, and on sending all inbox content to a model without a privacy and data-retention review.
+
+Next, connect the ticketing and inbox systems, define escalation ownership and service-level targets, and run a monitored pilot. The current sample implementation is deterministic and makes no model calls, so the usage ledger reports no API token usage or API cost; it does not pretend to measure Codex subscription consumption. If we enable OpenAI API calls, we should persist the API response's token usage per request and calculate cost using a dated model rate card.
