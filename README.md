@@ -37,9 +37,15 @@ curl -s http://localhost:8080/rpc \
 
 See [docs/architecture.md](docs/architecture.md) for the system diagram.
 
+## Demo and agent-loop planning
+
+- [Watch the local sample run](docs/media/triage-demo.mp4) (8 seconds). This records the current deterministic prototype; it does not show the planned AI agent loop.
+- [Agent-loop readiness plan](docs/agent-loop-readiness.md) covers 1,800-email weekly capacity, approximate API costs, human review, and rollout gates.
+- Run `scripts/demo.sh` to reproduce the local demonstration. It starts the sample API and prints aggregate results and OpenRPC methods without showing message contents.
+
 ## Development tracking
 
-This project uses [OpenSpec](https://openspec.dev/) to track changes against the inbox-triage and inbox-api specifications. Start planned work with `openspec new change <name>`, check progress with `openspec status --all`, and validate artifacts with `openspec validate`. Archive a completed change to update the maintained specifications. The OpenSpec configuration and current capability specs are in `openspec/`.
+This project uses [OpenSpec](https://openspec.dev/) to track changes against the inbox-triage and inbox-api specifications. Start planned work with `npx -y @fission-ai/openspec@latest new change <name>`, check progress with `npx -y @fission-ai/openspec@latest status --all`, and validate artifacts with `npx -y @fission-ai/openspec@latest validate --all`. Archive a completed change to update the maintained specifications. The OpenSpec configuration and current capability specs are in `openspec/`.
 
 ## Verification and smoke test
 
