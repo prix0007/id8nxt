@@ -12,9 +12,8 @@ flowchart LR
     spec[OpenRPC 1.2.6 document] --> rpcclient[JSON-RPC clients]
     rpc --> rpcclient
     rest --> dashboard[Dashboard or API client]
-    spec --> rpcclient
-    rest -. GET /health, /v1/run, /v1/messages, /v1/analytics/summary .-> output
-    rpc -. health, inbox.getRun, inbox.listMessages, inbox.getAnalyticsSummary .-> output
+    output -->|REST results| rest
+    output -->|JSON-RPC results| rpc
 ```
 
 The process loads the inbox and ticket export once, then creates deterministic triage results. It writes the run to `output.json`; when `SERVE=1`, the same run is served through read-only REST and JSON-RPC interfaces. `/openrpc.json` describes the JSON-RPC methods for client generation and discovery. No request mutates tickets, sends email, or changes the computed run.
