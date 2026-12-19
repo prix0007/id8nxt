@@ -50,6 +50,7 @@ pub struct ResultRow {
     pub ticket_status: Option<String>,
     pub reply_draft: Option<String>,
     pub duplicate_group: Option<String>,
+    pub evidence: Vec<String>,
     pub usage: Usage,
 }
 #[derive(Debug, Clone, Serialize)]
@@ -64,6 +65,14 @@ pub struct RunOutput {
 
 pub fn load_dataset(path: impl AsRef<Path>) -> Result<Dataset, Box<dyn std::error::Error>> {
     Ok(serde_json::from_str(&fs::read_to_string(path)?)?)
+}
+
+pub fn find_ticket<'a>(dataset: &'a Dataset, id: &str) -> Option<&'a Ticket> {
+    dataset
+        .open_tickets_export
+        .tickets
+        .iter()
+        .find(|ticket| ticket.ticket == id)
 }
 
 fn ticket_id(body: &str, subject: &str) -> Option<String> {
@@ -86,6 +95,10 @@ fn ticket_id(body: &str, subject: &str) -> Option<String> {
         return ticket_id(&normalized, "");
     }
     None
+}
+
+pub fn detect_ticket_id(body: &str, subject: &str) -> Option<String> {
+    ticket_id(body, subject)
 }
 fn has_any(s: &str, words: &[&str]) -> bool {
     words.iter().any(|w| s.contains(w))
@@ -221,6 +234,14 @@ pub fn process(dataset: &Dataset) -> RunOutput {
         if tid.is_some() && ticket.is_none() && category == "service_status" {
             confidence = 0.55;
         }
+        let evidence = ticket
+            .map(|_| {
+                vec![format!(
+                    "Ticket export {}",
+                    tid.as_deref().unwrap_or_default()
+                )]
+            })
+            .unwrap_or_else(|| vec!["Email subject and body".into()]);
         results.push(ResultRow {
             message_id: email.id.clone(),
             received: email.received.clone(),
@@ -233,6 +254,7 @@ pub fn process(dataset: &Dataset) -> RunOutput {
             ticket_status: status,
             reply_draft: final_reply,
             duplicate_group: is_duplicate(&email.id),
+            evidence,
             usage: Usage {
                 source: "deterministic".into(),
                 model: None,
@@ -266,6 +288,7 @@ mod tests {
         let row = out.results.iter().find(|r| r.message_id == "m05").unwrap();
         assert_eq!(row.ticket_id.as_deref(), Some("SR-40087"));
         assert_eq!(row.ticket_status.as_deref(), Some("scheduled"));
+        assert_eq!(row.evidence, vec!["Ticket export SR-40087"]);
         assert!(row.reply_draft.as_deref().unwrap().contains("2026-12-12"));
         let ambiguous = out.results.iter().find(|r| r.message_id == "m14").unwrap();
         assert_eq!(ambiguous.ticket_id.as_deref(), None);

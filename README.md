@@ -25,6 +25,16 @@ docker run --rm -p 8080:8080 kelvin-inbox
 - `GET /openrpc.json` — OpenRPC 1.2.6 description for the JSON-RPC API
 - `POST /rpc` — JSON-RPC 2.0 endpoint; methods: `health`, `inbox.getRun`, `inbox.listMessages`, and `inbox.getAnalyticsSummary`
 
+## Optional agent-assisted drafts
+
+The default remains deterministic processing. To opt into OpenAI Responses API drafts for the sample inbox, configure `OPENAI_API_KEY`, then run:
+
+```sh
+AGENT_MODE=1 cargo run -- data/client-inbox.json agent-output.json
+```
+
+`AGENT_MODEL` defaults to `gpt-6.1-terra`; `gpt-6-luna` is also supported. The agent can call one read-only exact ticket lookup tool scoped to ticket IDs found in the email, is limited to three model turns and two tool calls per email, redacts 12-digit identity numbers before sending content to the provider, and records returned token usage and estimated API cost when rates are known. Every agent-generated draft is marked for human review. This prototype has no mailbox connector or email-sending adapter, so it cannot ingest live mail or send replies. Agent mode sends the remaining sample email content to the configured model provider; use it only after the client's privacy and data-handling requirements are approved.
+
 The analytics endpoints are read-only JSON interfaces intended for later ingestion by a dashboard or analytics pipeline.
 
 JSON-RPC calls use the standard JSON-RPC 2.0 request and response envelope. All methods take no parameters. For example:

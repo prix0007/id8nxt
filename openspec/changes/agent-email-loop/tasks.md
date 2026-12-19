@@ -10,9 +10,11 @@
 ## 2. Agent processing and safeguards
 
 - [ ] 2.1 Add durable queued processing with stable message IDs, bounded concurrency, and idempotency; verify retry and duplicate-delivery tests prove an email is never sent twice.
-- [ ] 2.2 Add structured model understanding and approved read-only ticket tools; verify offline evaluation covers grounding, missing/conflicting evidence, malformed output, and prompt-injection text.
-- [ ] 2.3 Add a deterministic policy gate separate from the model, default all responses to review, and implement a global pause switch; verify tests prove model output cannot send mail directly and the disabled default sends nothing.
-- [ ] 2.4 Add bounded retries, timeout/fallback behavior, and per-attempt token/tool usage records; verify simulated provider failures preserve the message for human handling and expose measured cost.
+- [x] 2.2 Add structured Responses API output and the exact-match read-only ticket lookup tool; verify the local mock-server test exercises a tool round-trip, exact matching, token accounting, and PII redaction without calling a live model.
+- [ ] 2.3 Build the offline evaluation suite for grounding, missing/conflicting evidence, malformed output, and prompt-injection text; verify reviewed labels cover the client-approved evaluation set.
+- [ ] 2.4 Add a deterministic policy gate separate from the model, default all responses to review, and implement a global pause switch; verify tests prove model output cannot send mail directly and the disabled default sends nothing.
+- [ ] 2.5 Add bounded retries, timeout/fallback behavior, and per-attempt token/tool usage records; verify simulated provider failures preserve the message for human handling and expose measured cost.
+- [x] 2.6 Update the container builder to a Rust version compatible with the new dependency set; verify `docker build -t kelvin-inbox:local .`, Docker `cargo test`, and health/analytics smoke requests succeed.
 
 ## 3. Human review and rollout
 

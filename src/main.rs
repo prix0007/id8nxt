@@ -1,8 +1,15 @@
-use axum::{Json, Router, extract::{State, rejection::JsonRejection}, http::StatusCode, response::IntoResponse, routing::{get, post}};
+use axum::{
+    Json, Router,
+    extract::{State, rejection::JsonRejection},
+    http::StatusCode,
+    response::IntoResponse,
+    routing::{get, post},
+};
 use kelvin_inbox::{ResultRow, RunOutput, load_dataset, process};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{env, sync::Arc};
+mod agent;
 
 #[derive(Clone)]
 struct AppState {
@@ -51,7 +58,7 @@ fn openrpc_document() -> Value {
         "info": {
             "title": "Kelvin Inbox API",
             "version": env!("CARGO_PKG_VERSION"),
-            "description": "Read-only JSON-RPC API for deterministic inbox triage results."
+            "description": "Read-only JSON-RPC API for reviewed inbox triage drafts."
         },
         "servers": [{ "name": "local", "url": "/rpc" }],
         "methods": [
@@ -102,9 +109,10 @@ fn openrpc_document() -> Value {
                     "review_reasons": { "type": "array", "items": { "type": "string" } },
                     "ticket_id": { "type": ["string", "null"] }, "ticket_status": { "type": ["string", "null"] },
                     "reply_draft": { "type": ["string", "null"] }, "duplicate_group": { "type": ["string", "null"] },
+                    "evidence": { "type": "array", "items": { "type": "string" } },
                     "usage": { "type": "object", "additionalProperties": true }
                 },
-                "required": ["message_id", "received", "subject", "category", "confidence", "human_review", "review_reasons", "ticket_id", "ticket_status", "reply_draft", "duplicate_group", "usage"]
+                "required": ["message_id", "received", "subject", "category", "confidence", "human_review", "review_reasons", "ticket_id", "ticket_status", "reply_draft", "duplicate_group", "evidence", "usage"]
             },
             "Analytics": {
                 "type": "object",
@@ -122,21 +130,50 @@ fn openrpc_document() -> Value {
 }
 
 fn rpc_error(id: Value, code: i32, message: &'static str) -> RpcResponse {
-    RpcResponse { jsonrpc: "2.0", result: None, error: Some(RpcError { code, message }), id }
+    RpcResponse {
+        jsonrpc: "2.0",
+        result: None,
+        error: Some(RpcError { code, message }),
+        id,
+    }
 }
 
-async fn rpc(State(s): State<AppState>, payload: Result<Json<Value>, JsonRejection>) -> impl IntoResponse {
+async fn rpc(
+    State(s): State<AppState>,
+    payload: Result<Json<Value>, JsonRejection>,
+) -> impl IntoResponse {
     let Json(value) = match payload {
         Ok(value) => value,
-        Err(_) => return (StatusCode::OK, Json(rpc_error(Value::Null, -32700, "Parse error"))).into_response(),
+        Err(_) => {
+            return (
+                StatusCode::OK,
+                Json(rpc_error(Value::Null, -32700, "Parse error")),
+            )
+                .into_response();
+        }
     };
     let request: RpcRequest = match serde_json::from_value(value) {
         Ok(request) => request,
-        Err(_) => return (StatusCode::OK, Json(rpc_error(Value::Null, -32600, "Invalid Request"))).into_response(),
+        Err(_) => {
+            return (
+                StatusCode::OK,
+                Json(rpc_error(Value::Null, -32600, "Invalid Request")),
+            )
+                .into_response();
+        }
     };
     let id = request.id.clone();
-    let valid_id = id.as_ref().is_none_or(|v| v.is_null() || v.is_string() || v.is_number());
-    if request.jsonrpc != "2.0" || !valid_id || request.params.as_ref().is_some_and(|p| !p.is_null() && !(p.as_array().is_some_and(Vec::is_empty) || p.as_object().is_some_and(|o| o.is_empty()))) {
+    let valid_id = id
+        .as_ref()
+        .is_none_or(|v| v.is_null() || v.is_string() || v.is_number());
+    if request.jsonrpc != "2.0"
+        || !valid_id
+        || request.params.as_ref().is_some_and(|p| {
+            !p.is_null()
+                && !(p.as_array().is_some_and(Vec::is_empty)
+                    || p.as_object().is_some_and(|o| o.is_empty()))
+        })
+    {
         let response = rpc_error(id.unwrap_or(Value::Null), -32600, "Invalid Request");
         return (StatusCode::OK, Json(response)).into_response();
     }
@@ -146,12 +183,21 @@ async fn rpc(State(s): State<AppState>, payload: Result<Json<Value>, JsonRejecti
         "inbox.listMessages" => Some(json!(s.output.results)),
         "inbox.getAnalyticsSummary" => {
             let mut counts = std::collections::BTreeMap::<String, usize>::new();
-            for row in &s.output.results { *counts.entry(row.category.clone()).or_default() += 1; }
-            let categories: Vec<CategoryCount> = counts.into_iter().map(|(category, count)| CategoryCount { category, count }).collect();
+            for row in &s.output.results {
+                *counts.entry(row.category.clone()).or_default() += 1;
+            }
+            let categories: Vec<CategoryCount> = counts
+                .into_iter()
+                .map(|(category, count)| CategoryCount { category, count })
+                .collect();
             Some(json!(Analytics {
                 message_count: s.output.message_count,
                 review_count: s.output.review_count,
-                review_rate: if s.output.message_count == 0 { 0.0 } else { s.output.review_count as f64 / s.output.message_count as f64 },
+                review_rate: if s.output.message_count == 0 {
+                    0.0
+                } else {
+                    s.output.review_count as f64 / s.output.message_count as f64
+                },
                 estimated_cost_usd: s.output.total_estimated_cost_usd,
                 categories,
             }))
@@ -159,9 +205,16 @@ async fn rpc(State(s): State<AppState>, payload: Result<Json<Value>, JsonRejecti
         _ => None,
     };
     // Notifications execute without a response, as required by JSON-RPC 2.0.
-    if id.is_none() { return StatusCode::NO_CONTENT.into_response(); }
+    if id.is_none() {
+        return StatusCode::NO_CONTENT.into_response();
+    }
     let response = match result {
-        Some(result) => RpcResponse { jsonrpc: "2.0", result: Some(result), error: None, id: id.unwrap() },
+        Some(result) => RpcResponse {
+            jsonrpc: "2.0",
+            result: Some(result),
+            error: None,
+            id: id.unwrap(),
+        },
         None => rpc_error(id.unwrap(), -32601, "Method not found"),
     };
     (StatusCode::OK, Json(response)).into_response()
@@ -218,12 +271,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .unwrap_or("data/client-inbox.json");
     let output_path = args.get(2).map(String::as_str).unwrap_or("output.json");
     let dataset = load_dataset(input)?;
-    let output = process(&dataset);
+    let output = if env::var("AGENT_MODE").as_deref() == Ok("1") {
+        agent::process_with_agent(&dataset).await?
+    } else {
+        process(&dataset)
+    };
     std::fs::write(output_path, serde_json::to_vec_pretty(&output)?)?;
     println!(
         "Processed {} messages ({} flagged for human review) -> {}",
         output.message_count, output.review_count, output_path
     );
+    let fallback_count = output
+        .results
+        .iter()
+        .filter(|row| row.usage.source == "deterministic_fallback")
+        .count();
+    if fallback_count > 0 {
+        println!(
+            "Agent fallback used for {fallback_count} messages; all fallback results require human review."
+        );
+    }
     if env::var("SERVE").unwrap_or_default() == "1" {
         let app = app(output);
         let listener = tokio::net::TcpListener::bind("0.0.0.0:8080").await?;
@@ -334,15 +401,52 @@ mod e2e_tests {
         );
         assert!(summary["estimated_cost_usd"].is_null());
 
-        let openrpc_response = router.clone().oneshot(Request::builder().uri("/openrpc.json").body(axum::body::Body::empty()).unwrap()).await.unwrap();
+        let openrpc_response = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/openrpc.json")
+                    .body(axum::body::Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
         assert_eq!(openrpc_response.status(), 200);
-        let openrpc: serde_json::Value = serde_json::from_slice(&to_bytes(openrpc_response.into_body(), usize::MAX).await.unwrap()).unwrap();
+        let openrpc: serde_json::Value = serde_json::from_slice(
+            &to_bytes(openrpc_response.into_body(), usize::MAX)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
         assert_eq!(openrpc["openrpc"], "1.2.6");
-        assert!(openrpc["methods"].as_array().unwrap().iter().any(|m| m["name"] == "inbox.getAnalyticsSummary"));
+        assert!(
+            openrpc["methods"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|m| m["name"] == "inbox.getAnalyticsSummary")
+        );
 
-        let rpc_response = router.oneshot(Request::builder().method("POST").uri("/rpc").header("content-type", "application/json").body(axum::body::Body::from(r#"{"jsonrpc":"2.0","method":"inbox.listMessages","id":1}"#)).unwrap()).await.unwrap();
+        let rpc_response = router
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/rpc")
+                    .header("content-type", "application/json")
+                    .body(axum::body::Body::from(
+                        r#"{"jsonrpc":"2.0","method":"inbox.listMessages","id":1}"#,
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
         assert_eq!(rpc_response.status(), 200);
-        let rpc: serde_json::Value = serde_json::from_slice(&to_bytes(rpc_response.into_body(), usize::MAX).await.unwrap()).unwrap();
+        let rpc: serde_json::Value = serde_json::from_slice(
+            &to_bytes(rpc_response.into_body(), usize::MAX)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
         assert_eq!(rpc["jsonrpc"], "2.0");
         assert_eq!(rpc["id"], 1);
         assert_eq!(rpc["result"].as_array().unwrap().len(), 24);

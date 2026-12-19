@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T00:23:34.578977+00:00",
+  "generated_at": "2026-12-19T02:17:03.455155+00:00",
   "mode": "deterministic_review_drafts",
   "message_count": 24,
   "review_count": 18,
@@ -19,6 +19,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40112 is scheduled for 2026-12-11 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": "thread-SR-40112",
+      "evidence": [
+        "Ticket export SR-40112"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -44,6 +47,9 @@
       "ticket_status": null,
       "reply_draft": "Thanks for contacting us. We’re checking the return and refund status and will follow up once we verify it.",
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -69,6 +75,9 @@
       "ticket_status": "closed",
       "reply_draft": "I’m sorry about this experience. I’ve flagged your message for a team member to investigate and follow up with you.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-39877"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -94,6 +103,9 @@
       "ticket_status": "unassigned",
       "reply_draft": "I can see that service request SR-40130 is currently marked 'unassigned'. I’ve asked our team to confirm the next step and timing.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40130"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -117,6 +129,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40087 is scheduled for 2026-12-12 between 14:00-17:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40087"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -142,6 +157,9 @@
       "ticket_status": null,
       "reply_draft": null,
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -167,6 +185,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40112 is scheduled for 2026-12-11 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": "thread-SR-40112",
+      "evidence": [
+        "Ticket export SR-40112"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -192,6 +213,9 @@
       "ticket_status": "awaiting_documents",
       "reply_draft": null,
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40141"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -215,6 +239,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40155 is scheduled for 2026-12-15 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40155"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -240,6 +267,9 @@
       "ticket_status": "awaiting_part",
       "reply_draft": "I can see that service request SR-40102 is currently marked 'awaiting_part'. I’ve asked our team to confirm the next step and timing.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40102"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -265,6 +295,9 @@
       "ticket_status": null,
       "reply_draft": "Please keep the appliance unplugged and do not use it. We’re escalating this to our safety support team for urgent follow-up.",
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -288,6 +321,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40099 is scheduled for 2026-12-12 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": "thread-SR-40099",
+      "evidence": [
+        "Ticket export SR-40099"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -313,6 +349,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "I’ve sent your cancellation request to our service team to confirm and process.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40126"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -339,6 +378,9 @@
       "ticket_status": null,
       "reply_draft": null,
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -364,6 +406,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "I’m sorry about this experience. I’ve flagged your message for a team member to investigate and follow up with you.",
       "duplicate_group": "thread-SR-40112",
+      "evidence": [
+        "Ticket export SR-40112"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -389,6 +434,9 @@
       "ticket_status": null,
       "reply_draft": null,
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -412,6 +460,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40144 is scheduled for 2026-12-12 between 14:00-17:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40144"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -437,6 +488,9 @@
       "ticket_status": null,
       "reply_draft": "Thanks for contacting us. We’re checking the return and refund status and will follow up once we verify it.",
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -460,6 +514,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40118 is scheduled for 2026-12-13 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40118"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -485,6 +542,9 @@
       "ticket_status": "closed",
       "reply_draft": "I’m sorry about this experience. I’ve flagged your message for a team member to investigate and follow up with you.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40093"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -510,6 +570,9 @@
       "ticket_status": null,
       "reply_draft": null,
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -535,6 +598,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40099 is scheduled for 2026-12-12 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": "thread-SR-40099",
+      "evidence": [
+        "Ticket export SR-40099"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -560,6 +626,9 @@
       "ticket_status": null,
       "reply_draft": "Thanks for reaching out. Please share your location and product model so our installation team can advise on booking.",
       "duplicate_group": null,
+      "evidence": [
+        "Email subject and body"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,
@@ -583,6 +652,9 @@
       "ticket_status": "scheduled",
       "reply_draft": "Your service request SR-40133 is scheduled for 2026-12-14 between 14:00-17:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
       "duplicate_group": null,
+      "evidence": [
+        "Ticket export SR-40133"
+      ],
       "usage": {
         "source": "deterministic",
         "model": null,

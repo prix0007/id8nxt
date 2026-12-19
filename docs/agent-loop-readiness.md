@@ -1,6 +1,6 @@
 # Agent loop readiness plan
 
-This is a planning estimate for moving from the deterministic sample prototype to an agent-assisted support workflow. The agent loop is not implemented in the current app; the demo linked from the README shows the deterministic baseline only.
+This is a planning estimate for moving from the deterministic sample prototype to an agent-assisted support workflow. The app now has an opt-in OpenAI Responses API draft loop for the local sample data; the linked screen recording shows the deterministic baseline because no API key is configured in this workspace. Real mailbox/ticket integrations, durable queueing, reviewer-decision storage, and email sending remain future work.
 
 ## Target flow
 
