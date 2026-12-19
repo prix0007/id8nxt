@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-19
+goal: Process the supplied inbox end to end with review-safe outputs and
+  document the API

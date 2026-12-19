@@ -37,6 +37,10 @@ curl -s http://localhost:8080/rpc \
 
 See [docs/architecture.md](docs/architecture.md) for the system diagram.
 
+## Development tracking
+
+This project uses [OpenSpec](https://openspec.dev/) to track changes against the inbox-triage and inbox-api specifications. Start planned work with `openspec new change <name>`, check progress with `openspec status --all`, and validate artifacts with `openspec validate`. Archive a completed change to update the maintained specifications. The OpenSpec configuration and current capability specs are in `openspec/`.
+
 ## Verification and smoke test
 
 Run the full test suite with `cargo test --offline`. It includes checks for exact ticket matching, escalation of safety and sensitive-data cases, and an end-to-end in-process HTTP smoke test. The HTTP smoke test loads the sample file, runs triage, then exercises `/health`, `/v1/messages`, `/v1/run`, and `/v1/analytics/summary` through the same Axum router used by the server. It verifies that all 24 messages reach the API and that analytics reports review counts and categories.
