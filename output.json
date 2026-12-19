@@ -1,0 +1,598 @@
+{
+  "generated_at": "2026-12-19T00:23:34.578977+00:00",
+  "mode": "deterministic_review_drafts",
+  "message_count": 24,
+  "review_count": 18,
+  "total_estimated_cost_usd": null,
+  "results": [
+    {
+      "message_id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": true,
+      "review_reasons": [
+        "Customer reports missed/uncertain visit; export only confirms a scheduled slot"
+      ],
+      "ticket_id": "SR-40112",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40112 is scheduled for 2026-12-11 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": "thread-SR-40112",
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "category": "refund",
+      "confidence": 0.87,
+      "human_review": true,
+      "review_reasons": [
+        "Refund status is not present in the supplied export"
+      ],
+      "ticket_id": null,
+      "ticket_status": null,
+      "reply_draft": "Thanks for contacting us. We’re checking the return and refund status and will follow up once we verify it.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "category": "complaint",
+      "confidence": 0.97,
+      "human_review": true,
+      "review_reasons": [
+        "Complaint or potential technician misconduct"
+      ],
+      "ticket_id": "SR-39877",
+      "ticket_status": "closed",
+      "reply_draft": "I’m sorry about this experience. I’ve flagged your message for a team member to investigate and follow up with you.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": true,
+      "review_reasons": [
+        "Ticket status 'unassigned' has no confirmed visit slot"
+      ],
+      "ticket_id": "SR-40130",
+      "ticket_status": "unassigned",
+      "reply_draft": "I can see that service request SR-40130 is currently marked 'unassigned'. I’ve asked our team to confirm the next step and timing.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": false,
+      "review_reasons": [],
+      "ticket_id": "SR-40087",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40087 is scheduled for 2026-12-12 between 14:00-17:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "category": "vendor_invoice",
+      "confidence": 0.99,
+      "human_review": true,
+      "review_reasons": [
+        "Non-customer/vendor email"
+      ],
+      "ticket_id": null,
+      "ticket_status": null,
+      "reply_draft": null,
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": true,
+      "review_reasons": [
+        "Customer reports missed/uncertain visit; export only confirms a scheduled slot"
+      ],
+      "ticket_id": "SR-40112",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40112 is scheduled for 2026-12-11 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": "thread-SR-40112",
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "category": "sensitive_documents",
+      "confidence": 0.99,
+      "human_review": true,
+      "review_reasons": [
+        "Message contains sensitive identity information; handle through approved secure process"
+      ],
+      "ticket_id": "SR-40141",
+      "ticket_status": "awaiting_documents",
+      "reply_draft": null,
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": false,
+      "review_reasons": [],
+      "ticket_id": "SR-40155",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40155 is scheduled for 2026-12-15 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": true,
+      "review_reasons": [
+        "Ticket status 'awaiting_part' has no confirmed visit slot"
+      ],
+      "ticket_id": "SR-40102",
+      "ticket_status": "awaiting_part",
+      "reply_draft": "I can see that service request SR-40102 is currently marked 'awaiting_part'. I’ve asked our team to confirm the next step and timing.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "category": "safety",
+      "confidence": 0.99,
+      "human_review": true,
+      "review_reasons": [
+        "Product safety concern requires immediate human review"
+      ],
+      "ticket_id": null,
+      "ticket_status": null,
+      "reply_draft": "Please keep the appliance unplugged and do not use it. We’re escalating this to our safety support team for urgent follow-up.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": false,
+      "review_reasons": [],
+      "ticket_id": "SR-40099",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40099 is scheduled for 2026-12-12 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": "thread-SR-40099",
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "category": "cancellation",
+      "confidence": 0.9,
+      "human_review": true,
+      "review_reasons": [
+        "Cancellation changes account state and needs agent confirmation"
+      ],
+      "ticket_id": "SR-40126",
+      "ticket_status": "scheduled",
+      "reply_draft": "I’ve sent your cancellation request to our service team to confirm and process.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "category": "other",
+      "confidence": 0.45,
+      "human_review": true,
+      "review_reasons": [
+        "Could not confidently classify this message",
+        "Confidence below configured 0.75 review threshold"
+      ],
+      "ticket_id": null,
+      "ticket_status": null,
+      "reply_draft": null,
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "category": "complaint",
+      "confidence": 0.97,
+      "human_review": true,
+      "review_reasons": [
+        "Complaint or potential technician misconduct"
+      ],
+      "ticket_id": "SR-40112",
+      "ticket_status": "scheduled",
+      "reply_draft": "I’m sorry about this experience. I’ve flagged your message for a team member to investigate and follow up with you.",
+      "duplicate_group": "thread-SR-40112",
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "category": "sales_or_spam",
+      "confidence": 0.98,
+      "human_review": true,
+      "review_reasons": [
+        "Non-customer solicitation"
+      ],
+      "ticket_id": null,
+      "ticket_status": null,
+      "reply_draft": null,
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": false,
+      "review_reasons": [],
+      "ticket_id": "SR-40144",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40144 is scheduled for 2026-12-12 between 14:00-17:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "category": "refund",
+      "confidence": 0.87,
+      "human_review": true,
+      "review_reasons": [
+        "Refund status is not present in the supplied export"
+      ],
+      "ticket_id": null,
+      "ticket_status": null,
+      "reply_draft": "Thanks for contacting us. We’re checking the return and refund status and will follow up once we verify it.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": false,
+      "review_reasons": [],
+      "ticket_id": "SR-40118",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40118 is scheduled for 2026-12-13 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "category": "complaint",
+      "confidence": 0.97,
+      "human_review": true,
+      "review_reasons": [
+        "Complaint or potential technician misconduct"
+      ],
+      "ticket_id": "SR-40093",
+      "ticket_status": "closed",
+      "reply_draft": "I’m sorry about this experience. I’ve flagged your message for a team member to investigate and follow up with you.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "category": "service_status",
+      "confidence": 0.55,
+      "human_review": true,
+      "review_reasons": [
+        "Ticket ID not found by exact match in supplied export"
+      ],
+      "ticket_id": "SR-40160",
+      "ticket_status": null,
+      "reply_draft": null,
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": true,
+      "review_reasons": [
+        "Repeated follow-up; agent should confirm current schedule"
+      ],
+      "ticket_id": "SR-40099",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40099 is scheduled for 2026-12-12 between 10:00-13:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": "thread-SR-40099",
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "category": "installation_booking",
+      "confidence": 0.79,
+      "human_review": true,
+      "review_reasons": [
+        "Installation booking details are not included"
+      ],
+      "ticket_id": null,
+      "ticket_status": null,
+      "reply_draft": "Thanks for reaching out. Please share your location and product model so our installation team can advise on booking.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "message_id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "category": "service_status",
+      "confidence": 0.88,
+      "human_review": false,
+      "review_reasons": [],
+      "ticket_id": "SR-40133",
+      "ticket_status": "scheduled",
+      "reply_draft": "Your service request SR-40133 is scheduled for 2026-12-14 between 14:00-17:00. This information is from our service export dated 2026-12-11T07:00:00+05:30. Please reply if you need help.",
+      "duplicate_group": null,
+      "usage": {
+        "source": "deterministic",
+        "model": null,
+        "request_id": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "estimated_cost_usd": null,
+        "pricing_source": null
+      }
+    }
+  ]
+}
